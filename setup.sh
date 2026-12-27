@@ -28,4 +28,8 @@ echo "==> 2/3 Verifying PDF -> raster -> Brother print data pipeline..."
 ./scripts/verify.sh
 
 echo "==> 3/3 Installing driver and registering printer (sudo password required)..."
-sudo "$ROOT/install-wifi.sh" "$@"
+if [[ -t 0 ]]; then
+  sudo "$ROOT/install-wifi.sh" "$@"
+else
+  sudo "$ROOT/install-wifi.sh" "$@" < /dev/tty
+fi
